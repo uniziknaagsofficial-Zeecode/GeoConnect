@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Uploaded PDFs (UPLOAD_DIR)
+/storage/
+
+# Environment files (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# Local admin sign-in details (never commit)
+ADMIN DETAILS.txt
+
+# Original, full-size images (the site uses the copies in client/src/assets/images)
+/IMAGES/
+
+# Logs and tooling
+*.log
+npm-debug.log*
+coverage/
+.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Python bytecode from tools/diagrams
+__pycache__/
