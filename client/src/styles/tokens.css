@@ -1,0 +1,68 @@
+/*
+ * GeoConnect design tokens.
+ * Direction adapted from the project's references (Good Vibes Foundation and
+ * Woonpact Gent): Anton display type, colour-blocked sections, rising arcs,
+ * tickers and ruled lists, recoloured to bottle green, bone and vermillion.
+ */
+:root {
+  /* Bottle green: primary brand colour */
+  --green-950: #08241a;
+  --green-900: #0b2f22;
+  --green-800: #0f3b2c;
+  --green-700: #155039;
+  --green-600: #1d6448;
+  --green-300: #9fb5a6;
+  --green-200: #b9cdbf;
+  --green-100: #dde7df;
+
+  /* Bone: backgrounds */
+  --bone-50: #f7f3ea;
+  --bone-100: #efe8da;
+  --bone-200: #e3dac9;
+  --bone-300: #d3c7b1;
+  --bone-400: #b7a98f;
+
+  /* Vermillion: accent. Each shade is chosen for the surface it sits on. */
+  --vermillion: #d6391f; /* buttons with white text, 4.7:1 */
+  --vermillion-hover: #c2351d;
+  --vermillion-ink: #b5331d; /* small text on bone, 5:1 */
+  --vermillion-bright: #ff6a4d; /* highlights on bottle green */
+
+  --ink: var(--green-950);
+  --ink-muted: #4f5f57;
+  --line: rgb(8 36 26 / 0.14);
+  --line-strong: rgb(8 36 26 / 0.32);
+  --line-on-dark: rgb(239 232 218 / 0.18);
+
+  --font-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  --font-body: 'Figtree Variable', 'Figtree', 'Segoe UI', system-ui, sans-serif;
+
+  /* Fluid type scale (after Woonpact's clamp-based scale) */
+  --text-hero: clamp(3.25rem, 1.2rem + 8vw, 9rem);
+  --text-huge: clamp(2.75rem, 1.4rem + 5.2vw, 6.25rem);
+  --text-title: clamp(2.25rem, 1.4rem + 3.2vw, 4.375rem);
+  --text-heading: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
+  --text-lede: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  --text-lg: 1.1875rem;
+  --text-base: 1rem;
+  --text-sm: 0.9rem;
+  --text-xs: 0.8125rem;
+
+  --container: 90rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(4rem, 9vw, 8.5rem);
+  --header-h: 4.75rem;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  --ease: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 420ms;
+
+  --shadow-soft: 0 1px 2px rgb(8 36 26 / 0.06), 0 8px 24px rgb(8 36 26 / 0.08);
+  --shadow-lift: 0 2px 6px rgb(8 36 26 / 0.08), 0 18px 40px rgb(8 36 26 / 0.14);
+
+  color-scheme: light;
+}

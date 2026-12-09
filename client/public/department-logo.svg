@@ -1,0 +1,10 @@
+<!--
+  Logo placeholder. Replace this file with the department's official logo
+  (any square SVG or PNG works; keep the file name or update Logo.tsx).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="31" fill="#0f3b2c"/>
+  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#e3dac9" stroke-opacity=".35" stroke-width="1"/>
+  <path d="M12 46a20 20 0 0 1 40 0Z" fill="#e3dac9"/>
+  <polyline points="6,34 16,34 19.5,26 24,42 28.5,14 33,40 36,28 39,36 42,32 46,34 58,34" fill="none" stroke="#ff6a4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
