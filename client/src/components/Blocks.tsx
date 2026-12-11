@@ -40,13 +40,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-/** Compact coloured header for inner pages. */
+/** Compact coloured header for inner pages. It holds still while the page's first section rises over it. */
 export function PageHero({
   crumbs,
   eyebrow,
   title,
   children,
-  next = 'bone',
   ghost,
   photo,
   aside,
@@ -56,7 +55,6 @@ export function PageHero({
   eyebrow?: ReactNode;
   title: ReactNode;
   children?: ReactNode;
-  next?: Tone;
   /** Oversized outlined text behind the hero, e.g. the level number. */
   ghost?: string;
   /** Background photo, faded into the hero colour behind the text. */
@@ -66,7 +64,10 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <section className={['page-hero on-dark', photo && 'page-hero--photo', aside && 'page-hero--aside', className].filter(Boolean).join(' ')}>
+    <section
+      className={['page-hero on-dark', photo && 'page-hero--photo', aside && 'page-hero--aside', className].filter(Boolean).join(' ')}
+      data-pin
+    >
       {photo && (
         <div className="page-hero__media" aria-hidden="true" data-parallax="14" data-parallax-from="top">
           <Photo photo={photo} sizes="(min-width: 64rem) 64vw, 100vw" eager decorative />
@@ -96,7 +97,6 @@ export function PageHero({
           {aside}
         </div>
       )}
-      <Arc tone={next} />
     </section>
   );
 }

@@ -8,6 +8,9 @@
 //   data-oval                     revealed through an oval that grows with the scroll
 //   data-drift                    follows the mouse a little (--mx / --my in CSS)
 //   data-cursor="View"            a round label follows the pointer over the element
+//   data-pin                      the section holds still while the next one rises
+//                                 over it on a wide curve (the Good Vibes
+//                                 Foundation's stacked arcs; the curve is CSS)
 //   .arc                          the domes between sections rise as you reach them
 //   .site-footer                  the footer slides up from behind the page
 import { gsap } from 'gsap';
@@ -18,29 +21,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// ------------------------------------------------------------------ intro
-
-const INTRO_KEY = 'gc-intro-seen';
-
-/** The intro curtain plays once per browser session. */
-export function shouldPlayIntro() {
-  if (prefersReducedMotion()) return false;
-  try {
-    return !sessionStorage.getItem(INTRO_KEY);
-  } catch {
-    return false;
-  }
-}
-
-export function finishIntro() {
-  try {
-    sessionStorage.setItem(INTRO_KEY, '1');
-  } catch {
-    // Private mode: the intro may show again next time, which is fine.
-  }
-  document.documentElement.classList.remove('is-intro');
-}
 
 // ------------------------------------------------------------- smooth scroll
 
@@ -53,14 +33,25 @@ export function scrollToTop() {
   else window.scrollTo(0, 0);
 }
 
+/** Where an element sits in the page, ignoring pinned sections that are stuck in place. */
+function naturalTop(element: HTMLElement) {
+  const html = document.documentElement;
+  html.classList.add('is-measuring');
+  const top = element.getBoundingClientRect().top + window.scrollY;
+  html.classList.remove('is-measuring');
+  return top;
+}
+
 export function scrollToElement(element: HTMLElement) {
-  if (lenis) lenis.scrollTo(element, { offset: -scrollOffset(), force: true });
+  if (lenis) lenis.scrollTo(naturalTop(element) - scrollOffset(), { force: true });
   else element.scrollIntoView();
 }
 
 function startSmoothScroll() {
   const instance = new Lenis({
-    lerp: 0.11,
+    // Woonpact Gent's settings.
+    lerp: 0.165,
+    wheelMultiplier: 1.25,
     // Panels with their own scrollbars (PDF preview, tables) scroll natively.
     allowNestedScroll: true,
     // Dialogs and dropdown lists scroll on their own.
@@ -115,6 +106,23 @@ function startDrift() {
   };
   window.addEventListener('pointermove', onMove, { passive: true });
   return () => window.removeEventListener('pointermove', onMove);
+}
+
+// -------------------------------------------------------- selection colour
+
+/** As on Woonpact Gent, each click picks the next highlight colour for selected text. */
+function startSelectionColours() {
+  const colours = ['var(--vermillion)', 'var(--green-800)', 'var(--green-600)', 'var(--vermillion-ink)'] as const;
+  let next = 0;
+  const onDown = () => {
+    document.documentElement.style.setProperty('--selection', colours[next] ?? null);
+    next = (next + 1) % colours.length;
+  };
+  document.addEventListener('mousedown', onDown);
+  return () => {
+    document.removeEventListener('mousedown', onDown);
+    document.documentElement.style.removeProperty('--selection');
+  };
 }
 
 // ------------------------------------------------------------ cursor label
@@ -240,7 +248,24 @@ const ovalReveal: Effect = (el) => {
   return stop(tween, el, '--oval');
 };
 
+// A pinned section sticks (by its bottom edge if it is taller than the screen)
+// while the next section rises over it. CSS does the sticking; this keeps its
+// height current, which CSS cannot read.
+const pin: Effect = (el) => {
+  el.dataset.pinned = '';
+  const measure = () => el.style.setProperty('--pin-h', `${el.offsetHeight}px`);
+  measure();
+  const resized = new ResizeObserver(measure);
+  resized.observe(el);
+  return () => {
+    resized.disconnect();
+    delete el.dataset.pinned;
+    el.style.removeProperty('--pin-h');
+  };
+};
+
 const EFFECTS: [string, Effect][] = [
+  ['[data-pin]', pin],
   ['[data-parallax]', parallax],
   ['.arc', arcRise],
   ['.site-footer', footerReveal],
@@ -257,6 +282,14 @@ export function startMotion(): () => void {
   const stopScroll = startSmoothScroll();
   const stopDrift = startDrift();
   const stopCursor = startCursorLabel();
+  const stopSelection = startSelectionColours();
+
+  // Measure triggers where elements naturally sit, not where a pinned section is stuck.
+  const html = document.documentElement;
+  const measuring = () => html.classList.add('is-measuring');
+  const measured = () => html.classList.remove('is-measuring');
+  ScrollTrigger.addEventListener('refreshInit', measuring);
+  ScrollTrigger.addEventListener('refresh', measured);
 
   const live = new Map<string, Map<HTMLElement, () => void>>(EFFECTS.map(([selector]) => [selector, new Map()]));
   const scan = (root: ParentNode) => {
@@ -309,6 +342,9 @@ export function startMotion(): () => void {
     added.disconnect();
     resized.disconnect();
     for (const group of live.values()) for (const cleanup of group.values()) cleanup();
+    ScrollTrigger.removeEventListener('refreshInit', measuring);
+    ScrollTrigger.removeEventListener('refresh', measured);
+    stopSelection();
     stopCursor();
     stopDrift();
     stopScroll();

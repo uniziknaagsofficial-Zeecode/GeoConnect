@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { LEVELS } from '../../../shared/types';
-import { Arc, CountUp, SplitSection } from '../components/Blocks';
+import { CountUp, SplitSection } from '../components/Blocks';
 import { ArrowLink, ButtonLink } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { LevelCards, MaterialList } from '../components/Lists';
@@ -29,7 +29,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero on-dark" aria-labelledby="hero-title">
+      <section className="hero on-dark" aria-labelledby="hero-title" data-pin>
         <div className="hero__media" aria-hidden="true" data-parallax="16" data-parallax-from="top">
           <Photo photo={HERO_PHOTO} sizes="100vw" eager decorative />
         </div>
@@ -75,7 +75,6 @@ export function HomePage() {
         <div className="hero__trace-wrap" data-drift aria-hidden="true">
           <SeismicTrace className="hero__trace" animate seed={11} />
         </div>
-        <Arc tone="bone" />
       </section>
 
       <Ticker />
@@ -131,7 +130,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section section--tight references-section" aria-labelledby="references-title">
+      <section className="section section--tight references-section" aria-labelledby="references-title" data-pin>
         <div className="container">
           <div className="section-head">
             <h2 id="references-title" className="display display-huge" data-reveal>
@@ -151,7 +150,6 @@ export function HomePage() {
       </section>
 
       <section className="numbers on-dark" aria-labelledby="numbers-title">
-        <Arc tone="green" />
         <div className="container numbers__inner">
           <h2 id="numbers-title" className="eyebrow">
             The hub in numbers

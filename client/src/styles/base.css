@@ -78,7 +78,7 @@ ol[role='list'] {
 }
 
 ::selection {
-  background: var(--vermillion);
+  background: var(--selection, var(--vermillion));
   color: #fff;
 }
 
@@ -293,10 +293,53 @@ h1 .split-w__i {
   translate: calc(var(--mx, 0) * var(--depth, 1) * 14px) calc(var(--my, 0) * var(--depth, 1) * 10px);
 }
 
-/* While the intro curtain is down, page entrances wait for it to lift. */
+/* While the preloader is up, page entrances wait for it to lift, and the
+   header waits above the screen to drop in (as on Good Vibes). */
 html.is-intro .site-main *,
 html.is-intro .site-header * {
   animation-play-state: paused !important;
+}
+html.is-intro .site-header {
+  translate: 0 -100%;
+}
+
+/* ---------- Stacked sections ----------
+   After the Good Vibes Foundation site. A section marked data-pin holds still
+   while the next one rises over it with a wide curved top. Everything after a
+   pinned section paints above it and is opaque, so it never shows through. */
+:where([data-pin] ~ *) {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bone-100);
+}
+/* The curve is the top of a circle about two and a half screens wide (Good
+   Vibes uses 240vw), squashed so it bows down by exactly --dome at the edges. */
+[data-pin] + *::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: calc(var(--dome) + 1px);
+  background-color: inherit;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(120% calc(var(--dome) * 11) at 50% calc(var(--dome) * 11), #000 calc(100% - 1.5px), #0000 100%);
+  mask: radial-gradient(120% calc(var(--dome) * 11) at 50% calc(var(--dome) * 11), #000 calc(100% - 1.5px), #0000 100%);
+}
+/* Room below a pinned section for the next one's curve. */
+.section[data-pin] {
+  padding-bottom: calc(var(--section-y) + var(--dome));
+}
+.section--tight[data-pin] {
+  padding-bottom: calc(clamp(3rem, 6vw, 5.5rem) + var(--dome));
+}
+/* lib/motion.ts measures pinned sections (--pin-h). One taller than the screen
+   scrolls to its end before it holds. Phones keep a plain scroll. */
+@media (min-width: 62em) {
+  html:not(.is-measuring) [data-pinned] {
+    position: sticky;
+    top: min(0px, 100vh - var(--pin-h, 100vh));
+  }
 }
 
 /* Lenis smooth scrolling */

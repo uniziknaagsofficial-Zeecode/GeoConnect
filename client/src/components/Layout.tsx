@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { scrollToElement, scrollToTop, startMotion } from '../lib/motion';
-import { Intro } from './Intro';
 import { PreviewProvider } from './preview/PreviewContext';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -34,7 +33,6 @@ export function Layout() {
   useEffect(() => startMotion(), []);
   return (
     <PreviewProvider>
-      <Intro />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

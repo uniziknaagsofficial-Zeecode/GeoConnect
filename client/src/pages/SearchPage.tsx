@@ -2,7 +2,6 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { LEVELS, isLevel, type Level } from '../../../shared/types';
-import { Arc } from '../components/Blocks';
 import { ButtonLink } from '../components/Button';
 import { CourseList, MaterialList } from '../components/Lists';
 import { SearchBar } from '../components/SearchBar';
@@ -55,7 +54,7 @@ export function SearchPage() {
 
   return (
     <>
-      <section className="search-hero on-dark">
+      <section className="search-hero on-dark" data-pin>
         <div className="container search-hero__inner">
           <h1 className="display display-huge">
             <SplitWords>
@@ -89,7 +88,6 @@ export function SearchPage() {
             })}
           </div>
         </div>
-        <Arc tone="bone" />
       </section>
 
       <section className="section section--tight search-results" aria-busy={results.isFetching || undefined}>

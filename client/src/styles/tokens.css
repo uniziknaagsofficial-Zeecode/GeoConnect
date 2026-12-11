@@ -51,6 +51,8 @@
   --container: 90rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-y: clamp(4rem, 9vw, 8.5rem);
+  /* How far the curved top of a rising section bows down at the screen edges. */
+  --dome: clamp(2.5rem, 8vw, 8.5rem);
   --header-h: 4.75rem;
 
   --radius-sm: 6px;

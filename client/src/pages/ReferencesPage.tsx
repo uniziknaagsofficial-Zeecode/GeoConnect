@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Arc, PageHero } from '../components/Blocks';
+import { PageHero } from '../components/Blocks';
 import { ArrowLink } from '../components/Button';
 import { FieldPhotos, ReferenceCards } from '../components/References';
 import { SplitWords } from '../components/SplitWords';
@@ -67,6 +67,7 @@ export function ReferencesPage() {
             .filter(Boolean)
             .join(' ')}
           aria-labelledby={topic.id}
+          data-pin={i === REFERENCE_TOPICS.length - 1 || undefined}
         >
           <div className="container">
             <div className="references-topic__head">
@@ -76,11 +77,10 @@ export function ReferencesPage() {
             </div>
             <ReferenceCards references={STUDY_REFERENCES.filter((reference) => reference.topic === topic.id)} />
           </div>
-          {i === REFERENCE_TOPICS.length - 1 && <Arc tone="deep" />}
         </section>
       ))}
 
-      <section className="section field-section on-deep" aria-labelledby="field">
+      <section className="section field-section on-deep" aria-labelledby="field" data-pin>
         <div className="container">
           <div className="field-section__head">
             <h2 id="field" className="display display-title" data-reveal>
@@ -94,7 +94,6 @@ export function ReferencesPage() {
           </div>
           <FieldPhotos photos={FIELD_PHOTOS} />
         </div>
-        <Arc tone="bone" />
       </section>
 
       <section className="section section--tight">

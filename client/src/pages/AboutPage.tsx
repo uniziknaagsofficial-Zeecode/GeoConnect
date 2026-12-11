@@ -41,7 +41,7 @@ export function AboutPage() {
         <p className="lede">{ABOUT.intro}</p>
       </PageHero>
 
-      <section className="section section--tight" aria-labelledby="objectives">
+      <section className="section section--tight" aria-labelledby="objectives" data-pin>
         <div className="container">
           <SplitSection id="objectives" heading={<>Academic<br />objectives</>}>
             <ol role="list" className="numbered-list">
@@ -59,7 +59,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="section platform-section on-deep" aria-labelledby="platform">
+      <section className="section platform-section on-deep" aria-labelledby="platform" data-pin>
         <div className="platform-section__media" aria-hidden="true" data-oval data-parallax="8">
           <Photo photo={LEVEL_PHOTOS[200]} sizes="100vw" decorative />
         </div>
