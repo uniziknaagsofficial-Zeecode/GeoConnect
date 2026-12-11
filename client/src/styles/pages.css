@@ -74,15 +74,32 @@
   display: flex;
   flex-direction: column;
 }
+/* Each line rises out of its own mask. */
 .hero__line {
   display: block;
-  animation: rise-in 1000ms var(--ease-out) both;
+  overflow: clip;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
 }
-.hero__line:nth-child(2) {
-  animation-delay: 110ms;
+.hero__line > span {
+  display: block;
+  animation: line-up 1300ms var(--ease-out) 120ms both;
 }
-.hero__line:nth-child(3) {
-  animation-delay: 220ms;
+.hero__line:nth-child(2) > span {
+  animation-delay: 230ms;
+}
+.hero__line:nth-child(3) > span {
+  animation-delay: 340ms;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%) rotate(2deg);
+  }
+}
+.hero__trace-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .hero__grid {
   display: grid;
@@ -465,6 +482,7 @@
   top: 1px;
   bottom: auto;
   transform: translateY(-100%);
+  transform-origin: 50% 0;
 }
 .numbers__grid {
   display: grid;
@@ -727,6 +745,8 @@
 .platform-section__media {
   position: absolute;
   inset: 0;
+  /* --oval is scrubbed by lib/motion.ts: the photo opens out from an oval. */
+  clip-path: ellipse(calc(var(--oval, 90) * 1%) calc(var(--oval, 90) * 0.82%) at 62% 50%);
 }
 .platform-section__media img {
   width: 100%;

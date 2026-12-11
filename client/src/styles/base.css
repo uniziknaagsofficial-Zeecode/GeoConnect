@@ -251,6 +251,66 @@ ol[role='list'] {
   transform: none;
 }
 
+/* Split headings: each word rises out of its own mask. In a revealing block the
+   words rise when it scrolls into view; in a page title they rise on load. */
+.split-w {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+  vertical-align: top;
+}
+.split-w__i {
+  display: inline-block;
+}
+.display[data-reveal]:has(.split-w) {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal] .split-w__i {
+  translate: 0 112%;
+  transition: translate 1100ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms + var(--w, 0) * 55ms);
+}
+[data-reveal][data-revealed] .split-w__i {
+  translate: none;
+}
+h1 .split-w__i {
+  animation: word-up 1100ms var(--ease-out) calc(80ms + var(--w, 0) * 60ms) both;
+}
+@keyframes word-up {
+  from {
+    translate: 0 112%;
+  }
+}
+
+/* Scroll and pointer effects from lib/motion.ts write these variables. */
+[data-parallax] img {
+  translate: 0 var(--parallax, 0%);
+  scale: 1.16;
+}
+[data-drift] {
+  translate: calc(var(--mx, 0) * var(--depth, 1) * 14px) calc(var(--my, 0) * var(--depth, 1) * 10px);
+}
+
+/* While the intro curtain is down, page entrances wait for it to lift. */
+html.is-intro .site-main *,
+html.is-intro .site-header * {
+  animation-play-state: paused !important;
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -294,5 +354,10 @@ ol[role='list'] {
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+  .split-w__i,
+  [data-parallax] img,
+  [data-drift] {
+    translate: none !important;
   }
 }

@@ -4,6 +4,7 @@ import { PageHero, SplitSection } from '../components/Blocks';
 import { ArrowLink, ButtonLink } from '../components/Button';
 import { Photo } from '../components/Photo';
 import { SeismicTrace } from '../components/Seismic';
+import { SplitWords } from '../components/SplitWords';
 import { ABOUT } from '../content';
 import { api, keys } from '../lib/api';
 import { LEVEL_PHOTOS } from '../lib/images';
@@ -59,7 +60,7 @@ export function AboutPage() {
       </section>
 
       <section className="section platform-section on-deep" aria-labelledby="platform">
-        <div className="platform-section__media" aria-hidden="true">
+        <div className="platform-section__media" aria-hidden="true" data-oval data-parallax="8">
           <Photo photo={LEVEL_PHOTOS[200]} sizes="100vw" decorative />
         </div>
         <SeismicTrace className="platform-section__trace" seed={23} />
@@ -67,7 +68,9 @@ export function AboutPage() {
           <div>
             <p className="eyebrow">The platform</p>
             <h2 id="platform" className="display display-title" data-reveal>
-              Why <span className="hl">GeoConnect</span> exists
+              <SplitWords>
+                Why <span className="hl">GeoConnect</span> exists
+              </SplitWords>
             </h2>
           </div>
           <div className="prose" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
@@ -86,7 +89,7 @@ export function AboutPage() {
       <section className="section section--tight" aria-labelledby="how">
         <div className="container">
           <h2 id="how" className="display display-title how-title" data-reveal>
-            How it works
+            <SplitWords>How it works</SplitWords>
           </h2>
           <ol role="list" className="steps">
             {STEPS.map((step, i) => (

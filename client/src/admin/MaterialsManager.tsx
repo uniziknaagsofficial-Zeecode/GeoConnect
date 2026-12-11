@@ -9,9 +9,12 @@ import {
 import { Button, ButtonAnchor } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { usePreview } from '../components/preview/PreviewContext';
+import { Select } from '../components/Select';
 import { adminApi, keys } from '../lib/api';
 import { formatBytes, formatDate, formatNumber, pagesLabel, plural } from '../lib/format';
 import { Card, ConfirmDialog, FormError, useInvalidateContent, useNotice } from './ui';
+
+const KIND_OPTIONS = MATERIAL_KINDS.map((item) => ({ value: item, text: MATERIAL_KIND_LABELS[item] }));
 
 type AdminMaterial = AdminCourseDetail['materials'][number];
 
@@ -187,19 +190,15 @@ function UploadPanel({ course }: { course: AdminCourseDetail }) {
                 <label className="field__label" htmlFor={ids.kind}>
                   Type of document
                 </label>
-                <select
+                <Select
                   id={ids.kind}
+                  label="Type of document"
                   className="input"
                   value={kind}
-                  onChange={(event) => setKind(event.target.value as MaterialKind)}
+                  options={KIND_OPTIONS}
+                  onChange={(value) => setKind(value as MaterialKind)}
                   disabled={upload.isPending}
-                >
-                  {MATERIAL_KINDS.map((item) => (
-                    <option key={item} value={item}>
-                      {MATERIAL_KIND_LABELS[item]}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
               {valid.length === 1 ? (
                 <div className="field">
@@ -373,19 +372,15 @@ function MaterialRow({ material }: { material: AdminMaterial }) {
           <label className="visually-hidden" htmlFor={kindId}>
             Type of document
           </label>
-          <select
+          <Select
             id={kindId}
+            label="Type of document"
             className="input input--sm"
             value={material.kind}
-            onChange={(event) => rename.mutate({ kind: event.target.value as MaterialKind })}
+            options={KIND_OPTIONS}
+            onChange={(value) => rename.mutate({ kind: value as MaterialKind })}
             disabled={busy}
-          >
-            {MATERIAL_KINDS.map((item) => (
-              <option key={item} value={item}>
-                {MATERIAL_KIND_LABELS[item]}
-              </option>
-            ))}
-          </select>
+          />
         </div>
         <div className="admin-material__actions">
           <Button variant="ghost" size="sm" icon="eye" onClick={() => openPreview(material)}>
