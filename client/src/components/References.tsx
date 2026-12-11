@@ -32,6 +32,7 @@ export function ReferenceCards({ references }: { references: StudyReference[] })
                 .join(' ')}
               onClick={() => setOpen(reference)}
               aria-label={`View ${reference.title} full screen`}
+              data-cursor="View"
             >
               <Photo
                 photo={reference.image}

@@ -2,10 +2,10 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { LEVELS, isLevel, type Level } from '../../../shared/types';
-import { Arc } from '../components/Blocks';
 import { ButtonLink } from '../components/Button';
 import { CourseList, MaterialList } from '../components/Lists';
 import { SearchBar } from '../components/SearchBar';
+import { SplitWords } from '../components/SplitWords';
 import { EmptyState, ErrorState, SkeletonList } from '../components/States';
 import { api, keys } from '../lib/api';
 import { plural } from '../lib/format';
@@ -54,10 +54,12 @@ export function SearchPage() {
 
   return (
     <>
-      <section className="search-hero on-dark">
+      <section className="search-hero on-dark" data-pin>
         <div className="container search-hero__inner">
           <h1 className="display display-huge">
-            Find your <span className="hl">materials</span>
+            <SplitWords>
+              Find your <span className="hl">materials</span>
+            </SplitWords>
           </h1>
           <p className="lede muted">Search by course code (GPH 101), course title or the name of a document.</p>
           <SearchBar
@@ -86,7 +88,6 @@ export function SearchPage() {
             })}
           </div>
         </div>
-        <Arc tone="bone" />
       </section>
 
       <section className="section section--tight search-results" aria-busy={results.isFetching || undefined}>

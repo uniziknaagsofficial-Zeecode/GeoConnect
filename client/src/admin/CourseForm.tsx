@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useId, useState, type FormEvent } from 'react';
 import { LEVELS, SEMESTERS, SEMESTER_LABELS, levelFromCode, type AdminCourse, type Level, type Semester } from '../../../shared/types';
 import { Button } from '../components/Button';
+import { Select } from '../components/Select';
 import { adminApi, type CourseFormInput } from '../lib/api';
 import { FormError, TextAreaField, TextField, fieldErrors, useInvalidateContent, useNotice } from './ui';
 
@@ -83,19 +84,17 @@ export function CourseForm({ course, onSaved }: { course?: AdminCourse; onSaved?
           <label className="field__label" htmlFor={ids.semester}>
             Semester <span className="field__optional">optional</span>
           </label>
-          <select
+          <Select
             id={ids.semester}
+            label="Semester"
             className="input"
-            value={semester ?? ''}
-            onChange={(event) => setSemester(event.target.value ? (Number(event.target.value) as Semester) : null)}
-          >
-            <option value="">Not set</option>
-            {SEMESTERS.map((item) => (
-              <option key={item} value={item}>
-                {SEMESTER_LABELS[item]}
-              </option>
-            ))}
-          </select>
+            value={semester ? String(semester) : ''}
+            options={[
+              { value: '', text: 'Not set' },
+              ...SEMESTERS.map((item) => ({ value: String(item), text: SEMESTER_LABELS[item] })),
+            ]}
+            onChange={(value) => setSemester(value ? (Number(value) as Semester) : null)}
+          />
         </div>
       </div>
 

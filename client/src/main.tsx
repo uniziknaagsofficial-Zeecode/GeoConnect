@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './App';
 import { ApiError } from './lib/api';
+import { runPreloader } from './lib/preloader';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
@@ -34,3 +35,4 @@ createRoot(root).render(
     </QueryClientProvider>
   </StrictMode>,
 );
+runPreloader();

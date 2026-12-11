@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { formatNumber } from '../lib/format';
 import type { Photo as PhotoData } from '../lib/images';
 import { Photo } from './Photo';
+import { SplitWords } from './SplitWords';
 
 export type Tone = 'bone' | 'bone-50' | 'green' | 'deep';
 
@@ -39,13 +40,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-/** Compact coloured header for inner pages. */
+/** Compact coloured header for inner pages. It holds still while the page's first section rises over it. */
 export function PageHero({
   crumbs,
   eyebrow,
   title,
   children,
-  next = 'bone',
   ghost,
   photo,
   aside,
@@ -55,7 +55,6 @@ export function PageHero({
   eyebrow?: ReactNode;
   title: ReactNode;
   children?: ReactNode;
-  next?: Tone;
   /** Oversized outlined text behind the hero, e.g. the level number. */
   ghost?: string;
   /** Background photo, faded into the hero colour behind the text. */
@@ -65,21 +64,32 @@ export function PageHero({
   className?: string;
 }) {
   return (
-    <section className={['page-hero on-dark', photo && 'page-hero--photo', aside && 'page-hero--aside', className].filter(Boolean).join(' ')}>
+    <section
+      className={['page-hero on-dark', photo && 'page-hero--photo', aside && 'page-hero--aside', className].filter(Boolean).join(' ')}
+      data-pin
+    >
       {photo && (
-        <div className="page-hero__media" aria-hidden="true">
+        <div className="page-hero__media" aria-hidden="true" data-parallax="14" data-parallax-from="top">
           <Photo photo={photo} sizes="(min-width: 64rem) 64vw, 100vw" eager decorative />
         </div>
       )}
       {ghost && (
-        <span className="page-hero__ghost display outline-text" aria-hidden="true">
+        <span
+          className="page-hero__ghost display outline-text"
+          aria-hidden="true"
+          data-parallax="22"
+          data-parallax-from="top"
+          data-drift
+        >
           {ghost}
         </span>
       )}
       <div className="container page-hero__inner">
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && <p className="eyebrow page-hero__eyebrow">{eyebrow}</p>}
-        <h1 className="display display-huge page-hero__title">{title}</h1>
+        <h1 className="display display-huge page-hero__title">
+          <SplitWords>{title}</SplitWords>
+        </h1>
         {children && <div className="page-hero__body">{children}</div>}
       </div>
       {aside && (
@@ -87,7 +97,6 @@ export function PageHero({
           {aside}
         </div>
       )}
-      <Arc tone={next} />
     </section>
   );
 }
@@ -153,8 +162,8 @@ export function SplitSection({
     <div className={['split', className].filter(Boolean).join(' ')}>
       <div className="split__aside">
         <div className="split__sticky">
-          <h2 className="display display-title" id={id}>
-            {heading}
+          <h2 className="display display-title" id={id} data-reveal>
+            <SplitWords>{heading}</SplitWords>
           </h2>
           {aside}
         </div>

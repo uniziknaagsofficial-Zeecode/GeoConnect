@@ -13,7 +13,7 @@ export function LevelCards({ levels }: { levels: LevelSummary[] }) {
     <ul role="list" className="level-cards">
       {levels.map((item, i) => (
         <li key={item.level} data-reveal style={{ '--i': i } as React.CSSProperties}>
-          <Link to={`/levels/${item.level}`} className="level-card">
+          <Link to={`/levels/${item.level}`} className="level-card" data-cursor="Open">
             <span className="level-card__fill" aria-hidden="true" />
             <span className="level-card__media" aria-hidden="true">
               <Photo

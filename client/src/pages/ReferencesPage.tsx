@@ -1,14 +1,17 @@
 import { Link } from 'react-router';
-import { Arc, PageHero } from '../components/Blocks';
+import { PageHero } from '../components/Blocks';
 import { ArrowLink } from '../components/Button';
 import { FieldPhotos, ReferenceCards } from '../components/References';
+import { SplitWords } from '../components/SplitWords';
 import { FIELD_PHOTOS, REFERENCE_TOPICS, STUDY_REFERENCES } from '../lib/references';
+import { useReveal } from '../lib/useReveal';
+import { useSeo } from '../lib/useSeo';
 
 const FAN = ['plate-boundaries', 'seismic-waves', 'earth-magnetic-field'].map(
   (id) => STUDY_REFERENCES.find((reference) => reference.id === id)!.image.src,
 );
-import { useReveal } from '../lib/useReveal';
-import { useSeo } from '../lib/useSeo';
+/** How far each fanned sheet follows the mouse: the front one most. */
+const FAN_DEPTH = [0.55, 1, 0.75];
 
 export function ReferencesPage() {
   useSeo(
@@ -32,7 +35,12 @@ export function ReferencesPage() {
         aside={
           <div className="reference-fan">
             {FAN.map((src, i) => (
-              <span key={src} className="reference-fan__sheet" style={{ '--i': i } as React.CSSProperties}>
+              <span
+                key={src}
+                className="reference-fan__sheet"
+                style={{ '--i': i, '--depth': FAN_DEPTH[i] } as React.CSSProperties}
+                data-drift
+              >
                 <img src={src} alt="" width={1600} height={1200} decoding="async" />
               </span>
             ))}
@@ -59,24 +67,26 @@ export function ReferencesPage() {
             .filter(Boolean)
             .join(' ')}
           aria-labelledby={topic.id}
+          data-pin={i === REFERENCE_TOPICS.length - 1 || undefined}
         >
           <div className="container">
             <div className="references-topic__head">
               <h2 id={topic.id} className="display display-title" data-reveal>
-                {topic.title}
+                <SplitWords>{topic.title}</SplitWords>
               </h2>
             </div>
             <ReferenceCards references={STUDY_REFERENCES.filter((reference) => reference.topic === topic.id)} />
           </div>
-          {i === REFERENCE_TOPICS.length - 1 && <Arc tone="deep" />}
         </section>
       ))}
 
-      <section className="section field-section on-deep" aria-labelledby="field">
+      <section className="section field-section on-deep" aria-labelledby="field" data-pin>
         <div className="container">
           <div className="field-section__head">
             <h2 id="field" className="display display-title" data-reveal>
-              In the <span className="hl">field</span>
+              <SplitWords>
+                In the <span className="hl">field</span>
+              </SplitWords>
             </h2>
             <p className="lede" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
               The instruments behind the diagrams, at work.
@@ -84,7 +94,6 @@ export function ReferencesPage() {
           </div>
           <FieldPhotos photos={FIELD_PHOTOS} />
         </div>
-        <Arc tone="bone" />
       </section>
 
       <section className="section section--tight">

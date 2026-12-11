@@ -16,12 +16,21 @@ export { LEVEL_TAGLINES };
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const { pathname } = useLocation();
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  // Tucks away while you read down the page, and comes back as soon as you scroll up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (Math.abs(y - last) < 6) return;
+      setTucked(y > last && y > 360);
+      last = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -49,7 +58,13 @@ export function SiteHeader() {
 
   return (
     <>
-    <header className="site-header" data-scrolled={scrolled || undefined} data-menu-open={open || undefined}>
+    <header
+      className="site-header"
+      data-scrolled={scrolled || undefined}
+      data-tucked={(tucked && !open) || undefined}
+      data-menu-open={open || undefined}
+      onFocus={() => setTucked(false)}
+    >
       <div className="container site-header__inner">
         <Logo />
 

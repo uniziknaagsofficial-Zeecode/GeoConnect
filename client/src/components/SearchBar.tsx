@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { LEVELS, isLevel, type Level } from '../../../shared/types';
 import { Button } from './Button';
 import { Icon } from './Icon';
+import { Select, type SelectOption } from './Select';
 
 export function searchHref(q: string, level: Level | null): string {
   const params = new URLSearchParams();
@@ -11,6 +12,19 @@ export function searchHref(q: string, level: Level | null): string {
   const query = params.toString();
   return query ? `/search?${query}` : '/search';
 }
+
+const LEVEL_OPTIONS: SelectOption[] = [
+  { value: '', text: 'All levels' },
+  ...LEVELS.map((level) => ({
+    value: String(level),
+    text: `${level} Level`,
+    label: (
+      <>
+        <span className="select__num">{level}</span> Level
+      </>
+    ),
+  })),
+];
 
 interface SearchBarProps {
   initialQuery?: string;
@@ -77,25 +91,18 @@ export function SearchBar({
         Filter by level
       </label>
       <div className="searchbar__select" hidden={!showLevel}>
-        <select
+        <Select
           id={levelId}
-          name="level"
-          value={level ?? ''}
-          onChange={(event) => {
-            const value = Number(event.target.value);
-            const next = isLevel(value) ? value : null;
+          label="Filter by level"
+          value={level ? String(level) : ''}
+          options={LEVEL_OPTIONS}
+          onChange={(value) => {
+            const number = Number(value);
+            const next = isLevel(number) ? number : null;
             setLevel(next);
             onChange?.(q, next);
           }}
-        >
-          <option value="">All levels</option>
-          {LEVELS.map((value) => (
-            <option key={value} value={value}>
-              {value} Level
-            </option>
-          ))}
-        </select>
-        <Icon name="chevronDown" className="searchbar__chevron" />
+        />
       </div>
       <Button type="submit" className="searchbar__submit" icon="arrowRight" iconAfter>
         Search

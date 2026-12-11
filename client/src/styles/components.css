@@ -298,7 +298,12 @@
   backdrop-filter: blur(12px) saturate(1.2);
   transition:
     border-color 300ms var(--ease),
-    box-shadow 300ms var(--ease);
+    box-shadow 300ms var(--ease),
+    translate 450ms var(--ease-out);
+}
+.site-header[data-tucked] {
+  translate: 0 -100%;
+  box-shadow: none;
 }
 .site-header[data-scrolled],
 .site-header[data-menu-open] {
@@ -476,6 +481,7 @@
   top: 1px;
   bottom: auto;
   transform: translateY(-100%);
+  transform-origin: 50% 0;
 }
 .site-footer__top {
   display: grid;
@@ -561,6 +567,13 @@
   padding-block: clamp(0.85rem, 2vw, 1.25rem);
   border-block: 1px solid var(--line);
 }
+/* Clip only sideways, so a curved top above the band can show. */
+@supports (overflow: clip) {
+  .ticker {
+    overflow: visible;
+    overflow-x: clip;
+  }
+}
 .ticker__track {
   display: flex;
   width: max-content;
@@ -571,6 +584,9 @@
 }
 .ticker:hover .ticker__track {
   animation-play-state: paused;
+}
+.ticker[data-js] .ticker__track {
+  animation: none;
 }
 .ticker__group {
   display: flex;
@@ -654,24 +670,26 @@
 .searchbar__select[hidden] {
   display: none;
 }
-.searchbar__select select {
+.searchbar__select .select__trigger {
   width: 100%;
   min-height: 3rem;
-  padding: 0 2.5rem 0 1.1rem;
+  padding: 0 0.95rem 0 1.15rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
   font-weight: 600;
-  cursor: pointer;
-  appearance: none;
+  transition: background 200ms var(--ease);
 }
-.searchbar__select select:focus {
+.searchbar__select .select__trigger:hover,
+.searchbar__select .select__trigger[aria-expanded='true'] {
+  background: rgb(15 59 44 / 0.06);
+}
+.searchbar__select .select__trigger:focus {
   outline: none;
 }
-.searchbar__chevron {
-  position: absolute;
-  right: 0.9rem;
-  pointer-events: none;
+.searchbar__select .select__trigger:focus-visible {
+  background: rgb(15 59 44 / 0.08);
+  box-shadow: inset 0 0 0 2px var(--green-800);
 }
 .searchbar__submit {
   min-height: 3rem;
@@ -685,11 +703,139 @@
   .searchbar__field {
     grid-column: auto;
   }
-  .searchbar__select select {
+  .searchbar__select .select__trigger {
+    min-width: 10.5rem;
     border: 0;
-    border-left: 1px solid var(--line);
-    border-radius: 0;
+    border-radius: 999px;
   }
+  .searchbar__select::before {
+    content: '';
+    width: 1px;
+    height: 1.75rem;
+    margin-right: 0.35rem;
+    background: var(--line);
+  }
+}
+
+/* ---------- Select (styled dropdown, components/Select.tsx) ---------- */
+
+.select__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.select__trigger.input {
+  display: flex;
+}
+.select__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.select__chevron {
+  flex: none;
+  color: var(--green-600);
+  transition: transform 300ms var(--ease-out);
+}
+.select__trigger[aria-expanded='true'] .select__chevron {
+  transform: rotate(180deg);
+}
+.select__list {
+  position: fixed;
+  inset: auto;
+  z-index: 70;
+  max-height: min(20rem, 60vh);
+  margin: 0;
+  padding: 0.375rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bone-50);
+  box-shadow:
+    0 2px 6px rgb(8 36 26 / 0.08),
+    0 22px 48px -10px rgb(8 36 26 / 0.3);
+  color: var(--ink);
+  list-style: none;
+  transform-origin: top center;
+  animation: select-in 220ms var(--ease-out);
+}
+.select__list[data-placement='above'] {
+  transform-origin: bottom center;
+}
+@keyframes select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+.select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.6rem 0.7rem 0.6rem 0.85rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background 140ms var(--ease),
+    color 140ms var(--ease);
+}
+.select__option + .select__option {
+  margin-top: 2px;
+}
+.select__option-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.select__option[aria-selected='true'] {
+  background: rgb(15 59 44 / 0.07);
+  color: var(--green-800);
+}
+.select__option[data-active] {
+  background: var(--green-800);
+  color: var(--bone-100);
+}
+.select__check {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--vermillion);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 200ms var(--ease),
+    transform 300ms var(--ease-out);
+}
+.select__option[aria-selected='true'] .select__check {
+  opacity: 1;
+  transform: none;
+}
+.select__option[data-active] .select__check {
+  color: var(--vermillion-bright);
+}
+/* Level numbers in the display face, as on the level cards. */
+.select__num {
+  min-width: 2.4ch;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--vermillion);
+}
+.select__option[data-active] .select__num {
+  color: var(--vermillion-bright);
 }
 
 /* ---------- Chips ---------- */
@@ -1266,8 +1412,11 @@
   bottom: -1px;
   z-index: 0;
   width: 100%;
-  height: clamp(2.5rem, 6vw, 6rem);
+  height: var(--dome);
   pointer-events: none;
+  /* --arc is scrubbed by lib/motion.ts: the dome rises as you reach it. */
+  scale: 1 var(--arc, 1);
+  transform-origin: 50% 100%;
 }
 .arc--bone path {
   fill: var(--bone-100);
@@ -1310,7 +1459,7 @@
   position: relative;
   overflow: hidden;
   padding-top: clamp(2.25rem, 5vw, 4.25rem);
-  padding-bottom: calc(clamp(2.5rem, 6vw, 6rem) + clamp(2.25rem, 4vw, 3.5rem));
+  padding-bottom: calc(var(--dome) + clamp(2.25rem, 4vw, 3.5rem));
 }
 .page-hero__ghost {
   position: absolute;
@@ -1398,8 +1547,8 @@
 .page-hero__eyebrow {
   margin-top: 0.75rem;
 }
-.page-hero__title {
-  animation: rise-in 900ms var(--ease-out) both;
+.page-hero__ghost {
+  translate: calc(var(--mx, 0) * 22px) calc(var(--parallax, 0%) + var(--my, 0) * 14px);
 }
 .page-hero--course .page-hero__title {
   font-size: var(--text-hero);
@@ -1760,9 +1909,6 @@
     border-color 200ms var(--ease),
     box-shadow 200ms var(--ease);
 }
-select.input {
-  cursor: pointer;
-}
 .input:hover {
   border-color: var(--green-600);
 }
@@ -1862,4 +2008,36 @@ select.input {
   .choice-cards {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* ---------- Cursor label ---------- */
+
+/* A round label that follows the pointer over cards (data-cursor). */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 5.25rem;
+  height: 5.25rem;
+  margin: -2.625rem 0 0 -2.625rem;
+  border-radius: 50%;
+  background: var(--vermillion);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+  scale: 0;
+  opacity: 0;
+  transition:
+    scale 380ms var(--ease-out),
+    opacity 200ms var(--ease);
+}
+.cursor-label.is-on {
+  scale: 1;
+  opacity: 1;
 }

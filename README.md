@@ -114,6 +114,7 @@ There is one sign-in page for everyone: `/admin/sign-in`. The footer of every pa
   - vermillion is the accent;
   - headings are set in Anton, body text in Figtree.
 - **Design references:** the look follows the reference sites in the project's design folder, the Good Vibes Foundation and Woonpact Gent. Their colour-blocked sections, rising arcs, tickers and ruled lists are adapted to the department's palette. A seismogram trace runs through the logo, the hero, loaders and empty states.
+- **Motion:** also after the references, in `client/src/lib/motion.ts`: Lenis smooth scrolling, GSAP ScrollTrigger parallax on the photos, arcs that rise as you reach them, a footer that slides up from behind the page, an oval photo reveal and a ticker that follows your scroll direction. Sections stack as on the Good Vibes Foundation site: a section marked `data-pin` holds still on wide screens while the next one rises over it with a wide curved top. A preloader after Woonpact Gent's (markup and styles in `client/index.html`, decided by `client/public/preloader.js`, played by `client/src/lib/preloader.ts`) fills the logo in as a bar runs, swaps "Please wait" for "Welcome!" letter by letter, then lifts away; later pages of a visit get a shorter run, and the admin pages skip it. Headings rise word by word (`components/SplitWords.tsx`), clicking cycles the text-selection colour, and on a mouse, cards show a round "View" label and some artwork drifts with the pointer. Pages switch effects on with attributes (`data-pin`, `data-parallax`, `data-oval`, `data-drift`, `data-cursor`) and need no code. All of it is off when the device asks for reduced motion.
 - **Words:** the About page text and the core message are in `client/src/content.ts`.
 
 ## Images
@@ -158,7 +159,7 @@ client/
     pages/             Student pages: home, level, course, search, references, about, contact, 404
     components/        Header, footer, lists, buttons, search bar, states, PDF preview
     admin/             The dashboard, loaded only when someone opens /admin
-    lib/               API client, formatting, SEO and scroll-reveal hooks
+    lib/               API client, formatting, SEO, scroll reveals and page motion
     styles/            Design tokens, base styles, components, page layouts
 server/
   start.ts             Startup: config, database, migrations, seed, Super Admin, listen

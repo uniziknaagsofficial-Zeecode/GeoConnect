@@ -10,7 +10,7 @@
 
 /* Room for the footer's rising dome below the last section. */
 .site-main > :last-child:not(.on-dark):not(.on-deep) {
-  padding-bottom: calc(clamp(3rem, 6vw, 5.5rem) + clamp(2.5rem, 6vw, 6rem));
+  padding-bottom: calc(clamp(3rem, 6vw, 5.5rem) + var(--dome));
 }
 
 /* ---------- Home: hero ---------- */
@@ -19,7 +19,7 @@
   position: relative;
   overflow: hidden;
   padding-top: clamp(2.25rem, 5vw, 4.5rem);
-  padding-bottom: calc(clamp(2.5rem, 6vw, 6rem) + clamp(5.5rem, 11vw, 10rem));
+  padding-bottom: calc(var(--dome) + clamp(5.5rem, 11vw, 10rem));
 }
 .hero__media {
   position: absolute;
@@ -74,15 +74,32 @@
   display: flex;
   flex-direction: column;
 }
+/* Each line rises out of its own mask. */
 .hero__line {
   display: block;
-  animation: rise-in 1000ms var(--ease-out) both;
+  overflow: clip;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
 }
-.hero__line:nth-child(2) {
-  animation-delay: 110ms;
+.hero__line > span {
+  display: block;
+  animation: line-up 1300ms var(--ease-out) 120ms both;
 }
-.hero__line:nth-child(3) {
-  animation-delay: 220ms;
+.hero__line:nth-child(2) > span {
+  animation-delay: 230ms;
+}
+.hero__line:nth-child(3) > span {
+  animation-delay: 340ms;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%) rotate(2deg);
+  }
+}
+.hero__trace-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .hero__grid {
   display: grid;
@@ -175,12 +192,12 @@
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 .references-topic--last {
-  padding-bottom: calc(clamp(3rem, 6vw, 5.5rem) + clamp(2.5rem, 6vw, 6rem));
+  padding-bottom: calc(clamp(3rem, 6vw, 5.5rem) + var(--dome));
 }
 
 /* In the field: instrument photos on the deep green band. */
 .field-section {
-  padding-bottom: calc(var(--section-y) + clamp(2.5rem, 6vw, 6rem));
+  padding-bottom: calc(var(--section-y) + var(--dome));
 }
 .field-section__head {
   display: grid;
@@ -314,7 +331,7 @@
 
 /* Quick references (diagrams on white cards) */
 .references-section {
-  padding-bottom: calc(clamp(3rem, 6vw, 5.5rem) + clamp(2.5rem, 6vw, 6rem));
+  padding-bottom: calc(clamp(3rem, 6vw, 5.5rem) + var(--dome));
 }
 .reference-cards {
   display: grid;
@@ -459,12 +476,7 @@
 .numbers {
   position: relative;
   padding-top: clamp(3rem, 7vw, 6rem);
-  padding-bottom: calc(clamp(3rem, 7vw, 6rem) + clamp(2.5rem, 6vw, 6rem));
-}
-.numbers > .arc {
-  top: 1px;
-  bottom: auto;
-  transform: translateY(-100%);
+  padding-bottom: calc(clamp(3rem, 7vw, 6rem) + var(--dome));
 }
 .numbers__grid {
   display: grid;
@@ -650,7 +662,7 @@
 .search-hero {
   position: relative;
   padding-top: clamp(2.25rem, 5vw, 4.25rem);
-  padding-bottom: calc(clamp(2.5rem, 6vw, 6rem) + 2.5rem);
+  padding-bottom: calc(var(--dome) + 2.5rem);
 }
 .search-hero__inner {
   position: relative;
@@ -720,13 +732,14 @@
   }
 }
 
-.platform-section {
-  overflow: hidden;
-}
-/* Folded rock, tinted bottle green, as a texture behind the text. */
+/* Folded rock, tinted bottle green, as a texture behind the text. The photo is
+   clipped here, not on the section, so the section's curved top can show. */
 .platform-section__media {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  /* --oval is scrubbed by lib/motion.ts: the photo opens out from an oval. */
+  clip-path: ellipse(calc(var(--oval, 90) * 1%) calc(var(--oval, 90) * 0.82%) at 62% 50%);
 }
 .platform-section__media img {
   width: 100%;

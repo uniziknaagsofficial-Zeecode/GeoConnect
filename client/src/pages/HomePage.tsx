@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { LEVELS } from '../../../shared/types';
-import { Arc, CountUp, SplitSection } from '../components/Blocks';
+import { CountUp, SplitSection } from '../components/Blocks';
 import { ArrowLink, ButtonLink } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { LevelCards, MaterialList } from '../components/Lists';
@@ -9,6 +9,7 @@ import { Photo } from '../components/Photo';
 import { ReferenceCards } from '../components/References';
 import { SearchBar } from '../components/SearchBar';
 import { SeismicBand, SeismicTrace } from '../components/Seismic';
+import { SplitWords } from '../components/SplitWords';
 import { EmptyState, ErrorState, SkeletonList } from '../components/States';
 import { Ticker } from '../components/Ticker';
 import { api, keys } from '../lib/api';
@@ -28,8 +29,8 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero on-dark" aria-labelledby="hero-title">
-        <div className="hero__media" aria-hidden="true">
+      <section className="hero on-dark" aria-labelledby="hero-title" data-pin>
+        <div className="hero__media" aria-hidden="true" data-parallax="16" data-parallax-from="top">
           <Photo photo={HERO_PHOTO} sizes="100vw" eager decorative />
         </div>
         <div className="container hero__inner">
@@ -42,9 +43,15 @@ export function HomePage() {
           </div>
 
           <h1 id="hero-title" className="display display-hero hero__title">
-            <span className="hero__line">Your academic</span>
-            <span className="hero__line">resources,</span>
-            <span className="hero__line hl">all in one place.</span>
+            <span className="hero__line">
+              <span>Your academic </span>
+            </span>
+            <span className="hero__line">
+              <span>resources, </span>
+            </span>
+            <span className="hero__line hl">
+              <span>all in one place.</span>
+            </span>
           </h1>
 
           <div className="hero__grid">
@@ -65,8 +72,9 @@ export function HomePage() {
             </div>
           </div>
         </div>
-        <SeismicTrace className="hero__trace" animate seed={11} />
-        <Arc tone="bone" />
+        <div className="hero__trace-wrap" data-drift aria-hidden="true">
+          <SeismicTrace className="hero__trace" animate seed={11} />
+        </div>
       </section>
 
       <Ticker />
@@ -75,9 +83,11 @@ export function HomePage() {
         <div className="container">
           <div className="section-head">
             <h2 id="levels-title" className="display display-huge" data-reveal>
-              Four levels.
-              <br />
-              <span className="hl">One place.</span>
+              <SplitWords>
+                Four levels.
+                <br />
+                <span className="hl">One place.</span>
+              </SplitWords>
             </h2>
             <p className="lede muted" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
               Every course is filed under its level. Pick yours to see its courses and all the materials uploaded for them.
@@ -120,13 +130,15 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section section--tight references-section" aria-labelledby="references-title">
+      <section className="section section--tight references-section" aria-labelledby="references-title" data-pin>
         <div className="container">
           <div className="section-head">
             <h2 id="references-title" className="display display-huge" data-reveal>
-              Quick
-              <br />
-              <span className="hl">references.</span>
+              <SplitWords>
+                Quick
+                <br />
+                <span className="hl">references.</span>
+              </SplitWords>
             </h2>
             <div className="section-head__aside" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
               <p className="lede muted">Diagrams you will use from 100 Level to your final year.</p>
@@ -138,7 +150,6 @@ export function HomePage() {
       </section>
 
       <section className="numbers on-dark" aria-labelledby="numbers-title">
-        <Arc tone="green" />
         <div className="container numbers__inner">
           <h2 id="numbers-title" className="eyebrow">
             The hub in numbers
@@ -168,9 +179,11 @@ export function HomePage() {
         <div className="container">
           <div className="numbers__cta" data-reveal>
             <p className="display display-heading">
+              <SplitWords>
               Can’t find a material?
               <br />
               <span className="hl">Tell us.</span>
+              </SplitWords>
             </p>
             <div className="numbers__cta-actions">
               <ButtonLink to="/contact?kind=missing_material#report" variant="primary" icon="flag">

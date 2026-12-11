@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
+import { scrollToElement, scrollToTop, startMotion } from '../lib/motion';
 import { PreviewProvider } from './preview/PreviewContext';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -16,10 +17,11 @@ function useRouteFocus() {
       return;
     }
     if (hash) {
-      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) scrollToElement(target);
       return;
     }
-    window.scrollTo(0, 0);
+    scrollToTop();
     mainRef.current?.focus({ preventScroll: true });
   }, [pathname, hash]);
 
@@ -28,6 +30,7 @@ function useRouteFocus() {
 
 export function Layout() {
   const mainRef = useRouteFocus();
+  useEffect(() => startMotion(), []);
   return (
     <PreviewProvider>
       <a href="#main" className="skip-link">

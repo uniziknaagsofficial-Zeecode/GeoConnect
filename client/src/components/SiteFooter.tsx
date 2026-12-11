@@ -3,6 +3,7 @@ import { LEVELS } from '../../../shared/types';
 import { useSite } from '../lib/useSite';
 import { Arc } from './Blocks';
 import { ButtonLink } from './Button';
+import { SplitWords } from './SplitWords';
 
 export function SiteFooter() {
   const site = useSite();
@@ -15,12 +16,14 @@ export function SiteFooter() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__intro">
-            <p className="display display-heading">
-              One department.
-              <br />
-              Four levels.
-              <br />
-              <span className="hl">All in one place.</span>
+            <p className="display display-heading" data-reveal>
+              <SplitWords>
+                One department.
+                <br />
+                Four levels.
+                <br />
+                <span className="hl">All in one place.</span>
+              </SplitWords>
             </p>
             <ButtonLink to="/search" variant="light" icon="search">
               Find a course
